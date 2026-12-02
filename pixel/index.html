@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pixel Art — João Duminguz</title>
+<meta name="description" content="Pixel art for games by João Duminguz: frame-by-frame animation, tilesets, props and interfaces for Lux, Nomad Soul Zero, David Miranda and game jams.">
+<meta property="og:title" content="Pixel Art — João Duminguz">
+<meta property="og:description" content="Pixel art that moves, and the world it moves in.">
+<meta property="og:image" content="https://duminguz.art/img/pixel/dm-level1.webp">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Chakra+Petch:wght@300;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/brand.css">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--dgz-ink);
+    color: var(--dgz-bone);
+    font: 400 17px/1.6 var(--dgz-font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: var(--dgz-blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .wrap { width: min(1180px, 100% - 40px); margin: 0 auto; }
+
+  /* ---- top bar ---- */
+  .bar { position: sticky; top: 0; z-index: 20; background: rgba(28,26,24,.86); backdrop-filter: blur(10px);
+         border-bottom: 1px solid var(--dgz-rule); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .bar img { height: 32px; width: auto; filter: brightness(0) invert(93%) sepia(12%); }
+  .bar nav { display: flex; gap: 22px; font: 500 .85rem/1 var(--dgz-font-display); letter-spacing: .12em; text-transform: uppercase; }
+  .bar nav a { color: var(--dgz-bone); }
+  .bar nav a.cta { color: var(--dgz-ink); background: var(--dgz-blue); padding: 9px 14px; }
+  .bar nav a.cta:hover { text-decoration: none; background: var(--dgz-bone); }
+  @media (max-width: 640px) { .bar nav a:not(.cta) { display: none; } }
+
+  /* ---- type ---- */
+  .eyebrow { display: block; margin: 0 0 12px; font: 500 .78rem/1.2 var(--dgz-font-display);
+             letter-spacing: .2em; text-transform: uppercase; color: var(--dgz-blue); }
+  h1, h2, h3 { font-family: var(--dgz-font-display); font-weight: 600; margin: 0; line-height: 1.05; }
+  h1 { font-size: clamp(2.4rem, 6.2vw, 4.6rem); letter-spacing: .005em; }
+  h2 { font-size: clamp(1.9rem, 4vw, 3rem); }
+  h3 { font-size: 1.35rem; letter-spacing: .02em; }
+  .lede { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--dgz-bone); max-width: 640px; margin: 22px 0 0; }
+  .dim { color: var(--dgz-fg-dim); }
+
+  /* ---- hero ---- */
+  .hero { position: relative; overflow: hidden; min-height: min(92vh, 900px); display: flex; align-items: center; padding: 72px 0; }
+  .hero-art { position: absolute; inset: 0 0 0 auto; width: min(64%, 1000px); margin: 0; }
+  .hero-art::after { content: ""; position: absolute; inset: 0 0 0 -2px; pointer-events: none;
+                     background: linear-gradient(90deg, var(--dgz-ink) 0%, rgba(28,26,24,.85) 14%, rgba(28,26,24,0) 46%),
+                                 linear-gradient(0deg, var(--dgz-ink) 0%, rgba(28,26,24,0) 24%),
+                                 linear-gradient(180deg, rgba(28,26,24,.6) 0%, rgba(28,26,24,0) 12%); }
+  .hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .hero-art figcaption { position: absolute; z-index: 1; right: 24px; bottom: 18px; margin: 0; font-size: .78rem; color: var(--dgz-fg-dim); text-align: right; }
+  .hero .wrap { position: relative; z-index: 1; }
+  .hero .copy { max-width: 600px; }
+  .hero .lede { text-shadow: 0 1px 12px rgba(28,26,24,.8); }
+  @media (max-width: 820px) {
+    .hero { display: block; min-height: 0; padding: 0 0 48px; }
+    .hero-art { position: relative; width: 100%; height: 62vh; }
+    .hero-art::after { background: linear-gradient(0deg, var(--dgz-ink) 0%, rgba(28,26,24,0) 40%); }
+    .hero-art figcaption { display: none; }
+    .hero .wrap { margin-top: -90px; }
+  }
+  .hero h1 em { font-style: normal; color: var(--dgz-blue); }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+  .btn { display: inline-block; padding: 14px 20px; font: 600 .85rem/1 var(--dgz-font-display);
+         letter-spacing: .14em; text-transform: uppercase; border: 1px solid var(--dgz-blue); color: var(--dgz-blue); }
+  .btn.solid { background: var(--dgz-blue); color: var(--dgz-ink); }
+  .btn:hover { text-decoration: none; background: var(--dgz-bone); border-color: var(--dgz-bone); color: var(--dgz-ink); }
+
+  #hell-dominos { overflow-x: clip; }
+  .fan { display: flex; justify-content: center; margin: 0 auto 56px; padding: 10px 0 30px; }
+  .fan img { width: clamp(110px, 15vw, 190px); margin: 0 clamp(-34px, -2.6vw, -14px);
+             border-radius: 10px; box-shadow: 0 18px 40px rgba(0,0,0,.55);
+             transition: transform .35s cubic-bezier(.2,.8,.2,1); transform-origin: 50% 120%; }
+  .fan img:nth-child(1) { transform: rotate(-15deg) translateY(34px); }
+  .fan img:nth-child(2) { transform: rotate(-10deg) translateY(14px); }
+  .fan img:nth-child(3) { transform: rotate(-5deg)  translateY(3px); }
+  .fan img:nth-child(4) { transform: rotate(0deg); z-index: 2; }
+  .fan img:nth-child(5) { transform: rotate(5deg)   translateY(3px); }
+  .fan img:nth-child(6) { transform: rotate(10deg)  translateY(14px); }
+  .fan img:nth-child(7) { transform: rotate(15deg)  translateY(34px); }
+  .fan img:hover { transform: translateY(-18px) scale(1.06); z-index: 5; }
+  @media (max-width: 640px) { .fan img:nth-child(1), .fan img:nth-child(7) { display: none; } }
+
+  /* ---- sections ---- */
+  section { padding: 90px 0; border-top: 1px solid var(--dgz-rule); }
+  .head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 44px; }
+  .head p { margin: 0; color: var(--dgz-fg-dim); }
+  .head .num { font: 300 1rem/1 var(--dgz-font-display); color: var(--dgz-orchid); letter-spacing: .2em; display: block; margin-bottom: 14px; }
+  @media (max-width: 820px) { .head { grid-template-columns: 1fr; gap: 16px; } }
+
+  /* method */
+  .method { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--dgz-rule); border: 1px solid var(--dgz-rule); }
+  .method div { background: var(--dgz-ink); padding: 26px 22px 28px; }
+  .method b { display: block; font: 600 2.2rem/1 var(--dgz-font-display); color: var(--dgz-blue); margin-bottom: 16px; }
+  .method h3 { margin-bottom: 10px; }
+  .method p { margin: 0; color: var(--dgz-fg-dim); font-size: .95rem; }
+  @media (max-width: 900px) { .method { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .method { grid-template-columns: 1fr; } }
+
+  /* bestiary */
+  .bestiary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  @media (max-width: 1100px) { .bestiary { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 800px)  { .bestiary { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px)  { .bestiary { grid-template-columns: 1fr; } }
+  .creature { background: #23201D; border: 1px solid var(--dgz-rule); display: flex; flex-direction: column; }
+  .creature button { all: unset; cursor: zoom-in; display: block; }
+  
+  .creature .txt { padding: 18px 18px 22px; }
+  .creature h3 { display: flex; flex-direction: column; gap: 4px; font-size: 1.2rem; }
+  .creature h3 small { font: 400 .8rem/1 var(--dgz-font-body); color: var(--dgz-fg-dim); letter-spacing: 0; }
+  .creature p { margin: 10px 0 0; font-size: .95rem; }
+  .creature .play { color: var(--dgz-fg-dim); }
+  .creature .play b { font: 600 .72rem/1 var(--dgz-font-display); letter-spacing: .16em; text-transform: uppercase; color: var(--dgz-orchid); margin-right: 6px; }
+
+  /* galleries */
+  .wide { margin: 0 0 22px; }
+  .wide button, .pair button { all: unset; cursor: zoom-in; display: block; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 22px; align-items: start; }
+  .pair.lead { grid-template-columns: 2.1fr 1fr; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .trio button { all: unset; cursor: zoom-in; display: block; background: #23201D; }
+  @media (max-width: 760px) { .pair, .pair.lead, .trio { grid-template-columns: 1fr; } }
+  figcaption { margin-top: 10px; font-size: .88rem; color: var(--dgz-fg-dim); }
+  figure { margin: 0; }
+
+  .note { max-width: 760px; margin: 0 0 30px; }
+  .note p { margin: 0 0 12px; }
+
+  /* about + contact */
+  .about { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: start; }
+  .about ul { list-style: none; padding: 0; margin: 18px 0 0; }
+  .about li { padding: 12px 0; border-bottom: 1px solid var(--dgz-rule); }
+  .about li b { font-family: var(--dgz-font-display); font-weight: 600; letter-spacing: .02em; }
+  .contact { background: #23201D; border: 1px solid var(--dgz-rule); padding: 32px; }
+  .contact .btn { margin-top: 18px; }
+  .contact p { margin: 0 0 8px; }
+  @media (max-width: 820px) { .about { grid-template-columns: 1fr; } }
+
+  footer { padding: 40px 0 60px; border-top: 1px solid var(--dgz-rule); color: var(--dgz-fg-dim); font-size: .85rem; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  /* lightbox */
+  dialog { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 92vh; }
+  dialog::backdrop { background: rgba(10,9,8,.9); }
+  dialog img { max-width: 94vw; max-height: 88vh; width: auto; margin: 0 auto; }
+  dialog p { text-align: center; color: var(--dgz-bone); margin: 10px 0 0; font-size: .9rem; }
+
+  /* ---- pixel page additions ---- */
+  .px { image-rendering: pixelated; image-rendering: crisp-edges; }
+  .stage { background: #1f2a2c; display: block; }
+  .trio figure button, .pair figure button { background: #23201D; }
+  .credit { display: inline-block; margin: 0 0 18px; padding: 8px 12px; border: 1px solid var(--dgz-rule);
+            font: 500 .78rem/1.4 var(--dgz-font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--dgz-fg-dim); }
+  .credit b { color: var(--dgz-orchid); font-weight: 600; margin-right: 6px; }
+  .logo-pixel { display: flex; align-items: center; justify-content: center; background: #15131a; padding: 40px; height: 100%; }
+  .logo-pixel img { width: min(100%, 448px); }
+  .wrap figure > button { width: 100%; }
+  .sprites img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+  .sprites.wide16 img { aspect-ratio: 16 / 10; }
+  .sprites.lux button { background: rgb(99,105,97); }
+  .sprites.zal button { background: rgb(47,62,60); }
+  .video { position: relative; aspect-ratio: 16 / 9; background: #000; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a href="/"><img src="../img/logo-duminguz.svg" alt="Duminguz"></a>
+    <nav>
+      <a href="#method">Method</a>
+      <a href="#lux">Lux</a>
+      <a href="#nomad-soul">Nomad Soul</a>
+      <a href="#david-miranda">David Miranda</a>
+      <a class="cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div class="hero">
+  <figure class="hero-art">
+    <img class="px" src="../img/pixel/ns-room.webp" alt="An animated pixel-art bedroom at night, screens glowing, rain on the window" fetchpriority="high">
+    <figcaption>Filosofino's room, Nomad Soul Zero</figcaption>
+  </figure>
+  <div class="wrap">
+    <div class="copy">
+      <span class="eyebrow">João Duminguz · Pixel art for games</span>
+      <h1>Pixel art that <em>moves</em>, and the world it moves in.</h1>
+      <p class="lede">I'm a game artist from Brazil. I've made pixel art for games since 2015: characters animated frame by frame, the tilesets and props they walk on, and the interface around them. Every project below says what I made myself.</p>
+      <div class="actions">
+        <a class="btn solid" href="#lux">See the work</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="method">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="num">00</span><h2>How the pixels get made</h2></div>
+      <p>The same four steps sit behind the sprites, tiles and screens on this page.</p>
+    </div>
+    <div class="method">
+      <div><b>01</b><h3>Design first</h3><p>A character is designed in paint before it becomes pixels. Then it is translated: what reads at the game's size stays, the rest goes.</p></div>
+      <div><b>02</b><h3>Read at 1x</h3><p>Every sprite is judged at its real size, on the real background, next to the other sprites. Colour and shape have to carry it, not detail.</p></div>
+      <div><b>03</b><h3>Frame by frame</h3><p>Key poses, then breakdowns, then clean-up. Fights are built from real martial arts, so the motion has weight before it has style.</p></div>
+      <div><b>04</b><h3>Built to reuse</h3><p>Tilesets, modular props and colour variations, so a level can be built by the team and a deadline can be met.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="lux">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="num">01 · Lux – Prologue</span><h2>Two years of a fight, frame by frame</h2></div>
+      <p>An indie Metroidvania in pixel art, made at Mago Cinzento Studio in Paraíba, Brazil, between 2015 and 2018. The project ended during the environment phase, before release.</p>
+    </div>
+    <span class="credit"><b>What I made</b>Art direction · the protagonist and enemy designs · all of Lucius's frame-by-frame animation · environment concepts and their tilesets</span>
+
+    <figure class="wide">
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/YVYXyKDkeRU?rel=0" title="Lux – Prologue, Part 1: teaser" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <figcaption>Lux – Prologue, Part 1: the studio's teaser, with gameplay.</figcaption>
+    </figure>
+    <div class="trio sprites lux" style="margin-bottom:22px">
+      <figure><button data-full="../img/pixel/lux-sword.webp" aria-label="Enlarge the sword attack"><img class="px" src="../img/pixel/lux-sword.webp" alt="Lucius conjuring a sword of light" loading="lazy"></button><figcaption>Sword of light.</figcaption></figure>
+      <figure><button data-full="../img/pixel/lux-wing-chu.webp" aria-label="Enlarge the wing chun sequence"><img class="px" src="../img/pixel/lux-wing-chu.webp" alt="A rapid chain of wing chun punches" loading="lazy"></button><figcaption>Wing chun chain punches.</figcaption></figure>
+      <figure><button data-full="../img/pixel/lux-shield-reflect.webp" aria-label="Enlarge the shield reflect"><img class="px" src="../img/pixel/lux-shield-reflect.webp" alt="A magic shield reflecting a projectile" loading="lazy"></button><figcaption>Magic shield, reflect.</figcaption></figure>
+    </div>
+    <div class="trio sprites lux" style="margin-bottom:34px">
+      <figure><button data-full="../img/pixel/lux-mine-of-light.webp" aria-label="Enlarge the mine of light"><img class="px" src="../img/pixel/lux-mine-of-light.webp" alt="Lucius planting a mine of light" loading="lazy"></button><figcaption>Mine of light.</figcaption></figure>
+      <figure><button data-full="../img/pixel/lux-counter.webp" aria-label="Enlarge the counter"><img class="px" src="../img/pixel/lux-counter.webp" alt="A quick counter-attack" loading="lazy"></button><figcaption>Counter.</figcaption></figure>
+      <figure><button data-full="../img/pixel/lux-punch-process.webp" aria-label="Enlarge the punch in progress"><img class="px" src="../img/pixel/lux-punch-process.webp" alt="A punch animation shown from rough to clean frames" loading="lazy"></button><figcaption>A punch in progress: rough to clean.</figcaption></figure>
+    </div>
+
+    <div class="note"><p><b>From paint to pixels.</b> Lucius was designed in paint first, then translated to pixel art keeping his silhouette and the gold that marks him as the light's guardian. The animation sheet shows the whole move set laid out.</p></div>
+    <div class="pair">
+      <figure><button data-full="../img/pixel/lux-character-process.webp" aria-label="Enlarge the character design process"><img src="../img/pixel/lux-character-process.webp" alt="Lucius character design process from sketches to pixel art" loading="lazy"></button><figcaption>Character design process.</figcaption></figure>
+      <figure><button data-full="../img/pixel/lux-animation-process.webp" aria-label="Enlarge the animation process"><img src="../img/pixel/lux-animation-process.webp" alt="Sheet of Lucius animation frames" loading="lazy"></button><figcaption>Animation process: the move set.</figcaption></figure>
+    </div>
+    <div class="note"><p><b>The world.</b> Environment concepts turned into pixel-art tilesets and rooms.</p></div>
+    <div class="pair">
+      <figure><button data-full="../img/pixel/lux-machine-room.webp" aria-label="Enlarge the machine room"><img src="../img/pixel/lux-machine-room.webp" alt="Machine room game art with its parts" loading="lazy"></button><figcaption>Game art: the machine room.</figcaption></figure>
+      <figure><button data-full="../img/pixel/lux-tileset.webp" aria-label="Enlarge the tileset"><img src="../img/pixel/lux-tileset.webp" alt="Pixel-art tileset" loading="lazy"></button><figcaption>Tileset.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="nomad-soul">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="num">02 · Nomad Soul Zero</span><h2>One hero, two worlds, two ways to move</h2></div>
+      <p>The band Rieg's album released as a pixel-art mobile game, set in a cyberpunk future drawn from the art scene of João Pessoa. Filosofino lives in two worlds: agile in the digital one, heavier in the real one.</p>
+    </div>
+    <span class="credit"><b>What I made</b>Art direction and game concept · concept art · Filosofino's animation in both worlds · the base assets and tilemaps that set the style, and the direction for assets from other artists and packs</span>
+
+    <div class="pair sprites wide16" style="margin-bottom:22px">
+      <figure><button style="background:rgb(0,54,74)" data-full="../img/pixel/ns-run-1.webp" aria-label="Enlarge the digital-world run"><img class="px" src="../img/pixel/ns-run-1.webp" alt="Filosofino running in the digital world" loading="lazy"></button><figcaption>Digital world: light and fast.</figcaption></figure>
+      <figure><button style="background:rgb(91,91,91)" data-full="../img/pixel/ns-walk-real.webp" aria-label="Enlarge the real-world walk"><img class="px" src="../img/pixel/ns-walk-real.webp" alt="Filosofino moving in the real world" loading="lazy"></button><figcaption>Real world: weight and posture.</figcaption></figure>
+    </div>
+    <figure class="wide">
+      <button data-full="../img/pixel/ns-doors.webp" aria-label="Enlarge the level mock-up"><img class="px" src="../img/pixel/ns-doors.webp" alt="Level mock-up with animated doors in a cyberpunk corridor" loading="lazy"></button>
+      <figcaption>Level mock-up: animated doors in a corridor, at game scale.</figcaption>
+    </figure>
+    <div class="trio">
+      <figure><button data-full="../img/pixel/ns-translation.webp" aria-label="Enlarge the translation to pixel art"><img src="../img/pixel/ns-translation.webp" alt="Filosofino's design translated to pixel art" loading="lazy"></button><figcaption>Filosofino translated to pixel art.</figcaption></figure>
+      <figure><button data-full="../img/pixel/ns-assets.webp" aria-label="Enlarge the base assets"><img src="../img/pixel/ns-assets.webp" alt="Pixel-art base assets: machines, robots, props" loading="lazy"></button><figcaption>Base assets that set the style.</figcaption></figure>
+      <figure><button data-full="../img/pixel/ns-tilemaps.webp" aria-label="Enlarge the tilemaps"><img src="../img/pixel/ns-tilemaps.webp" alt="Pixel-art tilemaps" loading="lazy"></button><figcaption>Tilemaps.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="david-miranda">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="num">03 · David Miranda</span><h2>A whole game's art in one month</h2></div>
+      <p>A mobile game for a political campaign in Rio de Janeiro, telling David Miranda's story through his causes. It was never released: David died during the campaign. One month, start to finish.</p>
+    </div>
+    <span class="credit"><b>What I made</b>Art direction · the core game art: characters, levels, tiles · the animations · the interface · direction of two artists on the story cutscenes</span>
+
+    <div class="pair lead">
+      <figure><button data-full="../img/pixel/dm-level1.webp" aria-label="Enlarge level 1"><img src="../img/pixel/dm-level1.webp" alt="Level 1 game art, a Rio favela at sunset with its tiles" loading="lazy"></button><figcaption>Level 1, Jacarezinho: the map built from tiles.</figcaption></figure>
+      <figure><button data-full="../img/pixel/dm-david.webp" aria-label="Enlarge David's design"><img src="../img/pixel/dm-david.webp" alt="David as an adult and as a boy, with animation frames" loading="lazy"></button><figcaption>David, adult and young, with his frames.</figcaption></figure>
+    </div>
+    <div class="pair">
+      <figure><button data-full="../img/pixel/dm-tiles.webp" aria-label="Enlarge the style definition"><img src="../img/pixel/dm-tiles.webp" alt="Tile variations in colour and detail" loading="lazy"></button><figcaption>Style through tile variations: built for a one-month deadline.</figcaption></figure>
+      <figure><button data-full="../img/pixel/dm-enemies.webp" aria-label="Enlarge enemies and NPCs"><img src="../img/pixel/dm-enemies.webp" alt="Enemies and NPCs" loading="lazy"></button><figcaption>Enemies and NPCs as narrative devices.</figcaption></figure>
+    </div>
+    <div class="pair">
+      <figure><button data-full="../img/pixel/dm-characters2.webp" aria-label="Enlarge level 2 characters"><img src="../img/pixel/dm-characters2.webp" alt="Level 2 characters and enemies" loading="lazy"></button><figcaption>Level 2 characters.</figcaption></figure>
+      <figure><button data-full="../img/pixel/dm-ui.webp" aria-label="Enlarge the interface"><img src="../img/pixel/dm-ui.webp" alt="Pixel-art interface screens" loading="lazy"></button><figcaption>Pixel-art interface.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="zaltana">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="num">04 · Zaltana</span><h2>A bestiary in a weekend</h2></div>
+      <p>A Global Game Jam game made at Mago Cinzento Studio: glowing spirit animals and machines, each one animated to read on a dark screen in a single glance.</p>
+    </div>
+    <span class="credit"><b>What I made</b>Art direction · concept · sprite animation</span>
+    <div class="trio sprites zal" style="margin-bottom:22px">
+      <figure><button data-full="../img/pixel/zal-wolf-run.webp" aria-label="Enlarge the wolf run"><img class="px" src="../img/pixel/zal-wolf-run.webp" alt="A glowing green spirit wolf running" loading="lazy"></button><figcaption>Spirit wolf, run.</figcaption></figure>
+      <figure><button data-full="../img/pixel/zal-turtle.webp" aria-label="Enlarge the turtle"><img class="px" src="../img/pixel/zal-turtle.webp" alt="A glowing turtle shell spinning" loading="lazy"></button><figcaption>Turtle.</figcaption></figure>
+      <figure><button data-full="../img/pixel/zal-totem.webp" aria-label="Enlarge the totem"><img class="px" src="../img/pixel/zal-totem.webp" alt="A floating totem" loading="lazy"></button><figcaption>Totem.</figcaption></figure>
+    </div>
+    <div class="trio sprites zal">
+      <figure><button data-full="../img/pixel/zal-drone.webp" aria-label="Enlarge the aerial enemy"><img class="px" src="../img/pixel/zal-drone.webp" alt="A circular aerial enemy" loading="lazy"></button><figcaption>Aerial enemy.</figcaption></figure>
+      <figure><button data-full="../img/pixel/zal-basic.webp" aria-label="Enlarge the basic enemy"><img class="px" src="../img/pixel/zal-basic.webp" alt="A hovering machine enemy" loading="lazy"></button><figcaption>Basic enemy.</figcaption></figure>
+      <figure><button data-full="../img/pixel/zal-kamikaze.webp" aria-label="Enlarge the kamikaze"><img class="px" src="../img/pixel/zal-kamikaze.webp" alt="A cyan kamikaze enemy" loading="lazy"></button><figcaption>Kamikaze.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="bilus-invasion">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="num">05 · Bilu's Invasion</span><h2>Pixel thinking in a 3D game</h2></div>
+      <p>A ship shooter made in three days for Game Jam Plus 2026, with Lucas Gonçalves. The world is 3D but renders at 270 pixels tall and scales up unsmoothed, like a SNES game: colour, shape and a hard pixel edge, in low poly. <a href="https://yeda00.itch.io/bilus-invasion" target="_blank" rel="noopener">Play it on itch.io</a>.</p>
+    </div>
+    <span class="credit"><b>What I made</b>Visual direction · the 3D ships, Bilu's textured in Substance Painter · the pixel logo</span>
+    <div class="pair lead">
+      <figure><button data-full="../img/pixel/bilu-keyart.webp" aria-label="Enlarge the key art"><img src="../img/pixel/bilu-keyart.webp" alt="Bilu's Invasion key art: a 3D ship with its time echo, over a pixel starfield" loading="lazy"></button><figcaption>Key art: the ship and its time echo.</figcaption></figure>
+      <figure><button data-full="../img/pixel/bilu-logo.webp" aria-label="Enlarge the logo"><span class="logo-pixel"><img class="px" src="../img/pixel/bilu-logo.webp" alt="Bilu's Invasion pixel logo in pink and lilac" loading="lazy"></span></button><figcaption>The logo: hand-drawn lettering finished in Aseprite, 215 × 189 px, 12 colours.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap about">
+    <div>
+      <span class="eyebrow">About</span>
+      <h2>A decade of pixels, and the 3D around them</h2>
+      <ul>
+        <li><b>Pixel art and frame-by-frame animation</b> for indie and mobile games since 2015: Lux, Nomad Soul Zero, David Miranda and game jams.</li>
+        <li><b>Art direction</b> on those games, from the first concept to the tilesets and the interface.</li>
+        <li><b>3D and textures:</b> led the 3D character art team of Neon Flux on Roblox, and textured Bilu's ship in Substance Painter.</li>
+        <li><b>Creature and character design:</b> <a href="../creatures/">see the creatures page</a>.</li>
+      </ul>
+    </div>
+    <div class="contact">
+      <span class="eyebrow">Let's talk pixels</span>
+      <p>Remote, from João Pessoa, Brazil. English, Portuguese and Spanish.</p>
+      <p><a href="mailto:duminguz.art@gmail.com">duminguz.art@gmail.com</a></p>
+      <p><a href="https://www.artstation.com/joaoduminguz" target="_blank" rel="noopener">ArtStation</a> · <a href="https://www.linkedin.com/in/duminguz/" target="_blank" rel="noopener">LinkedIn</a></p>
+      <a class="btn solid" href="mailto:duminguz.art@gmail.com?subject=Pixel%20art">Write to me</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 João Duminguz · <a href="/">duminguz.art</a></span>
+    <span>Lux – Prologue and Zaltana: Mago Cinzento Studio. Nomad Soul Zero: Rieg. David Miranda: the campaign game, unreleased. Bilu's Invasion: with Lucas Gonçalves.</span>
+  </div>
+</footer>
+
+<dialog id="lb"><img alt=""><p></p></dialog>
+<script>
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbTxt = lb.querySelector('p');
+  document.querySelectorAll('button[data-full]').forEach(b => b.addEventListener('click', () => {
+    const img = b.querySelector('img');
+    lbImg.src = b.dataset.full; lbImg.alt = img.alt;
+    lbImg.classList.toggle('px', img.classList.contains('px'));
+    const cap = b.closest('figure')?.querySelector('figcaption');
+    lbTxt.textContent = cap ? cap.textContent : '';
+    lb.showModal();
+  }));
+  lb.addEventListener('click', () => lb.close());
+</script>
+</body>
+</html>
