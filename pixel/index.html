@@ -172,6 +172,17 @@
   .sprites.lux button { background: rgb(99,105,97); }
   .sprites.zal button { background: rgb(47,62,60); }
   .video { position: relative; aspect-ratio: 16 / 9; background: #000; }
+  .stacks { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 34px; }
+  @media (max-width: 700px) { .stacks { grid-template-columns: 1fr; } }
+  .stacks figure { margin: 0; }
+  .stacks figure.full { grid-column: 1 / -1; }
+  .stacks figure > button { cursor: zoom-in; border: 0; background: rgb(99,105,97); display: flex; align-items: center; justify-content: center; padding: 18px 0; min-height: 340px; box-sizing: border-box; }
+  .stacks img { max-width: 100%; height: auto; }
+  .process { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 34px; }
+  .process::after { content: ""; flex-grow: 999; }
+  .process figure { flex: calc(var(--r) * 100) 1 calc(var(--r) * 190px); margin: 0; }
+  .process figure > button { cursor: zoom-in; background: none; padding: 0; border: 0; display: block; }
+  .process img { width: 100%; height: auto; display: block; }
   .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 </style>
 </head>
@@ -248,32 +259,24 @@
       <figure><button data-full="../img/pixel/lux-punch-process.webp" aria-label="Enlarge the punch in progress"><img class="px" src="../img/pixel/lux-punch-process.webp" alt="A punch animation shown from rough to clean frames" loading="lazy"></button><figcaption>A punch in progress: rough to clean.</figcaption></figure>
     </div>
 
-    <div class="note"><p><b>The enemies.</b> Every enemy was designed and animated for the same fights: zombies, a shadow, traps and the Chaos that commands them. Each one loops on its own here.</p></div>
-    <div class="trio sprites lux" style="margin-bottom:22px">
-      <figure><button data-full="../img/pixel/lux-en-zombie.webp" aria-label="Enlarge: Zombie: attack"><img class="px" src="../img/pixel/lux-en-zombie.webp" alt="A red-and-black zombie lashing out with a bloody claw" loading="lazy"></button><figcaption>Zombie: attack.</figcaption></figure>
-      <figure><button data-full="../img/pixel/lux-en-brute.webp" aria-label="Enlarge: Zombie 02: attack"><img class="px" src="../img/pixel/lux-en-brute.webp" alt="A hulking zombie lunging in a spray of red" loading="lazy"></button><figcaption>Zombie 02: attack.</figcaption></figure>
-      <figure><button data-full="../img/pixel/lux-en-gazelle.webp" aria-label="Enlarge: Gazelle zombie: attack"><img class="px" src="../img/pixel/lux-en-gazelle.webp" alt="A long-legged zombie striking" loading="lazy"></button><figcaption>Gazelle zombie: attack.</figcaption></figure>
-    </div>
-    <div class="trio sprites lux" style="margin-bottom:22px">
-      <figure><button data-full="../img/pixel/lux-en-vulture.webp" aria-label="Enlarge: Vulture zombie: attack"><img class="px" src="../img/pixel/lux-en-vulture.webp" alt="A winged zombie diving at its prey" loading="lazy"></button><figcaption>Vulture zombie: attack.</figcaption></figure>
-      <figure><button data-full="../img/pixel/lux-en-badass.webp" aria-label="Enlarge: Badass zombie: run"><img class="px" src="../img/pixel/lux-en-badass.webp" alt="A zombie charging forward" loading="lazy"></button><figcaption>Badass zombie: run.</figcaption></figure>
-      <figure><button data-full="../img/pixel/lux-en-tank.webp" aria-label="Enlarge: Tank zombie: attack"><img class="px" src="../img/pixel/lux-en-tank.webp" alt="A massive zombie smashing the ground" loading="lazy"></button><figcaption>Tank zombie: attack.</figcaption></figure>
-    </div>
-    <div class="trio sprites lux" style="margin-bottom:22px">
-      <figure><button data-full="../img/pixel/lux-en-bloater.webp" aria-label="Enlarge: Fat zombie: explode"><img class="px" src="../img/pixel/lux-en-bloater.webp" alt="A bloated zombie swelling and bursting" loading="lazy"></button><figcaption>Fat zombie: explode.</figcaption></figure>
-      <figure><button data-full="../img/pixel/lux-en-shadow.webp" aria-label="Enlarge: Shadow"><img class="px" src="../img/pixel/lux-en-shadow.webp" alt="A shadow creature writhing with tentacles" loading="lazy"></button><figcaption>Shadow.</figcaption></figure>
-      <figure><button data-full="../img/pixel/lux-en-trap.webp" aria-label="Enlarge: Trap enemy"><img class="px" src="../img/pixel/lux-en-trap.webp" alt="A dark mass that springs out as a trap" loading="lazy"></button><figcaption>Trap enemy.</figcaption></figure>
-    </div>
-    <div class="trio sprites lux" style="margin-bottom:34px">
-      <figure><button data-full="../img/pixel/lux-en-wall.webp" aria-label="Enlarge: Wall enemy"><img class="px" src="../img/pixel/lux-en-wall.webp" alt="A shadow rising out of a wall" loading="lazy"></button><figcaption>Wall enemy.</figcaption></figure>
-      <figure><button data-full="../img/pixel/lux-en-chaos-eye.webp" aria-label="Enlarge: The Chaos eye"><img class="px" src="../img/pixel/lux-en-chaos-eye.webp" alt="A giant red eye looking around" loading="lazy"></button><figcaption>The Chaos eye.</figcaption></figure>
-      <figure><button data-full="../img/pixel/lux-en-chaos.webp" aria-label="Enlarge: Chaos, the boss: idle"><img class="px" src="../img/pixel/lux-en-chaos.webp" alt="A towering red-and-black boss breathing in a cloud of dark smoke" loading="lazy"></button><figcaption>Chaos, the boss: idle.</figcaption></figure>
+    <div class="note"><p><b>The enemies.</b> Four of them, each playing its whole move set in one loop: the moves were drawn on a shared canvas, so they chain without a jump. Shown at 2x, pixel for pixel.</p></div>
+    <div class="stacks">
+      <figure class="full"><button data-full="../img/pixel/lux-stack-badass.webp" aria-label="Enlarge: Badass zombie: idle, the start of the run, run, hit, turning to dust, then the charge"><img class="px" src="../img/pixel/lux-stack-badass.webp" width="1126" height="438" alt="A red-and-black zombie shifting from idle into a run, taking a hit, crumbling into dust, then charging forward" loading="lazy"></button><figcaption>Badass zombie: idle, the start of the run, run, hit, turning to dust, then the charge.</figcaption></figure>
+      <figure class=""><button data-full="../img/pixel/lux-stack-zombie.webp" aria-label="Enlarge: Zombie: idle, walk, attack, hit"><img class="px" src="../img/pixel/lux-stack-zombie.webp" width="412" height="298" alt="A red-and-black zombie walking, lashing out with a claw and bursting apart when hit" loading="lazy"></button><figcaption>Zombie: idle, walk, attack, hit.</figcaption></figure>
+      <figure class=""><button data-full="../img/pixel/lux-stack-gazelle.webp" aria-label="Enlarge: Gazelle zombie: idle, run with its start and stop, attack, hit"><img class="px" src="../img/pixel/lux-stack-gazelle.webp" width="228" height="248" alt="A long-legged zombie breaking into a run, stopping, striking and taking a hit" loading="lazy"></button><figcaption>Gazelle zombie: idle, run with its start and stop, attack, hit.</figcaption></figure>
+      <figure class="full"><button data-full="../img/pixel/lux-stack-fat.webp" aria-label="Enlarge: Fat zombie: idle, walk, explode"><img class="px" src="../img/pixel/lux-stack-fat.webp" width="1104" height="664" alt="A bloated zombie waddling forward, then swelling and bursting" loading="lazy"></button><figcaption>Fat zombie: idle, walk, explode.</figcaption></figure>
     </div>
 
-    <div class="note"><p><b>From paint to pixels.</b> Lucius was designed in paint first, then translated to pixel art keeping his silhouette and the gold that marks him as the light's guardian. The animation sheet shows the whole move set laid out.</p></div>
-    <div class="pair">
-      <figure><button data-full="../img/pixel/lux-character-process.webp" aria-label="Enlarge the character design process"><img src="../img/pixel/lux-character-process.webp" alt="Lucius character design process from sketches to pixel art" loading="lazy"></button><figcaption>Character design process.</figcaption></figure>
-      <figure><button data-full="../img/pixel/lux-animation-process.webp" aria-label="Enlarge the animation process"><img src="../img/pixel/lux-animation-process.webp" alt="Sheet of Lucius animation frames" loading="lazy"></button><figcaption>Animation process: the move set.</figcaption></figure>
+    <div class="note"><p><b>From paint to pixels.</b> Lucius was designed in paint first, then translated to pixel art keeping his silhouette and the gold that marks him as the light’s guardian.</p></div>
+    <div class="process">
+      <figure style="--r:1.611"><button data-full="../img/pixel/lux-proc-1-silhouettes.webp" aria-label="Enlarge: Silhouettes"><img src="../img/pixel/lux-proc-1-silhouettes.webp" alt="Two rows of black silhouette thumbnails exploring the character’s shape" loading="lazy"></button><figcaption>1. Silhouettes.</figcaption></figure>
+      <figure style="--r:0.517"><button data-full="../img/pixel/lux-proc-2-colour.webp" aria-label="Enlarge: Colour sketches"><img src="../img/pixel/lux-proc-2-colour.webp" alt="Four quick figures testing white and gold on the robe" loading="lazy"></button><figcaption>2. Colour sketches.</figcaption></figure>
+      <figure style="--r:0.701"><button data-full="../img/pixel/lux-proc-3-robe.webp" aria-label="Enlarge: The robe version, painted"><img src="../img/pixel/lux-proc-3-robe.webp" alt="Lucius painted in a white-and-gold robe with a heavy belt" loading="lazy"></button><figcaption>3. The robe version, painted.</figcaption></figure>
+      <figure style="--r:1.151"><button data-full="../img/pixel/lux-proc-4-sketches.webp" aria-label="Enlarge: Armour sketches for the redesign"><img src="../img/pixel/lux-proc-4-sketches.webp" alt="Seven rough armour designs in gold line on a dark ground" loading="lazy"></button><figcaption>4. Armour sketches for the redesign.</figcaption></figure>
+      <figure style="--r:1.208"><button data-full="../img/pixel/lux-proc-5-values.webp" aria-label="Enlarge: Value tests"><img src="../img/pixel/lux-proc-5-values.webp" alt="Three versions of the armoured Lucius blocked in dark greys" loading="lazy"></button><figcaption>5. Value tests.</figcaption></figure>
+      <figure style="--r:1.186"><button data-full="../img/pixel/lux-proc-6-armour.webp" aria-label="Enlarge: The armour rendered, front and back"><img src="../img/pixel/lux-proc-6-armour.webp" alt="The final armour painted front and back, glowing gold" loading="lazy"></button><figcaption>6. The armour rendered, front and back.</figcaption></figure>
+      <figure style="--r:0.707"><button data-full="../img/pixel/lux-proc-7-final.webp" aria-label="Enlarge: The final painting"><img src="../img/pixel/lux-proc-7-final.webp" alt="Lucius in full armour, light pouring from his fist" loading="lazy"></button><figcaption>7. The final painting.</figcaption></figure>
+      <figure style="--r:0.764"><button data-full="../img/pixel/lux-proc-8-pixel.webp" aria-label="Enlarge: In pixels: the turnaround and its palette"><img class="px" src="../img/pixel/lux-proc-8-pixel.webp" alt="The pixel-art Lucius from five angles beside his six-swatch colour palette" loading="lazy"></button><figcaption>8. In pixels: the turnaround and its palette.</figcaption></figure>
     </div>
     <div class="note"><p><b>The world.</b> Environment concepts turned into pixel-art tilesets and rooms.</p></div>
     <div class="pair">
